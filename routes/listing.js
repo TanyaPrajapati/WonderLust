@@ -23,29 +23,35 @@ router.route("/")
 //new route
 router.get("/new",isLoggedIn,listingController.renderNewform);
 
+
 //search route
-router.get("/", async (req, res) => {
-  const { sort } = req.query;
+router.get("/search", async (req, res) => {
+  const { q } = req.query;
 
-  let sortOption = {};
-
-  if (sort === "price_asc") {
-    sortOption.price = 1;
-  } 
-  else if (sort === "price_desc") {
-    sortOption.price = -1;
+  if (!q) {
+    req.flash("error", "Please enter any destination");
+    return res.redirect("/listings");
   }
 
-  const allListings = await Listing.find({}).sort(sortOption);
+  const allListings = await Listing.find({
+    $or: [
+      { location: { $regex: q, $options: "i" } },
+      { country: { $regex: q, $options: "i" } },
+      { title: { $regex: q, $options: "i" } }
+    ]
+  });
 
   res.render("listings/index", { allListings });
 });
 
 
 
- 
+
+
 //sorting route
 router.get("/", async (req, res) => {
+  console.log("QUERY:", req.query);   // 👈 MUST ADD
+
   const { sort } = req.query;
   let allListings;
 
@@ -61,6 +67,10 @@ router.get("/", async (req, res) => {
 
   res.render("listings/index", { allListings });
 });
+
+
+
+
 
 
 
