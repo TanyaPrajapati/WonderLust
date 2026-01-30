@@ -71,3 +71,22 @@ module.exports.destroyListing=async(req,res)=>{
    req.flash("success","Listing deleted!");
     res.redirect("/listings");
 }
+
+module.exports.index = async (req, res) => {
+    let { sort } = req.query;
+
+    let query = {};
+
+    
+    if (sort === "low") {
+        query = Listing.find({}).sort({ price: 1 });  
+    } else if (sort === "high") {
+        query = Listing.find({}).sort({ price: -1 }); 
+    } else {
+        query = Listing.find({});
+    }
+
+    const allListings = await query;
+
+    res.render("listings/index", { allListings });
+};

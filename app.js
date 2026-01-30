@@ -82,12 +82,13 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-app.use((req,res,next)=>{
-    res.locals.success=req.flash("success");
-    res.locals.error=req.flash("error");
-    res.locals.currUser=req.user;
-    next();
+app.use((req, res, next) => {
+  res.locals.currUser = req.user || null;
+  res.locals.success = req.flash("success");
+  res.locals.error = req.flash("error");
+  next();
 });
+
 
 
 // app.get("/demouser",async(req,res)=>{
@@ -99,9 +100,17 @@ app.use((req,res,next)=>{
 //     res.send(registrerduser)
 // });
 
+
+
 app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/",user);
+
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 
 
 app.all(/.*/,(req,res,next)=>{
@@ -117,3 +126,6 @@ app.use((err, req, res, next) => {
 app.listen(8080,()=>{
     console.log("app is listening to port 8080");
 });
+
+
+

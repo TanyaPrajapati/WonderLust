@@ -23,6 +23,46 @@ router.route("/")
 //new route
 router.get("/new",isLoggedIn,listingController.renderNewform);
 
+//search route
+router.get("/", async (req, res) => {
+  const { sort } = req.query;
+
+  let sortOption = {};
+
+  if (sort === "price_asc") {
+    sortOption.price = 1;
+  } 
+  else if (sort === "price_desc") {
+    sortOption.price = -1;
+  }
+
+  const allListings = await Listing.find({}).sort(sortOption);
+
+  res.render("listings/index", { allListings });
+});
+
+
+
+ 
+//sorting route
+router.get("/", async (req, res) => {
+  const { sort } = req.query;
+  let allListings;
+
+  if (sort === "low") {
+    allListings = await Listing.find({}).sort({ price: 1 });
+  } 
+  else if (sort === "high") {
+    allListings = await Listing.find({}).sort({ price: -1 });
+  } 
+  else {
+    allListings = await Listing.find({});
+  }
+
+  res.render("listings/index", { allListings });
+});
+
+
 
 router.route("/:id")
 .get(wrapAsync(listingController.showListing))

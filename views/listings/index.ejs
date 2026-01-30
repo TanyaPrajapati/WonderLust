@@ -1,4 +1,4 @@
-<% layout ("/layouts/biolerplate")%>
+<%layout("/layouts/boilerplate")%>
     <!-- <h3>All Listings</h3> -->
     <!-- <form method="GET" action="/listings/new">
         <button>Create New Listing</button>
@@ -8,20 +8,10 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: flex-end;
+        gap: 1rem;
        }
-       .filter{
-        text-align: center;
-        margin-right: 2rem;
-        margin-top: 2rem;
-        opacity: 0.7;
-       }
-       .filter:hover{
-        opacity: 1;
-        cursor: pointer;
-       }
-       .filter p{
-        font-size: 0.8rem;
-       }
+       
        .tax-info{
         display: none;
        }
@@ -31,56 +21,44 @@
         border-radius: 1rem;
         height: 3rem;
         padding: 1rem;
-        margin-left: 5rem;
+        margin-top: 1rem;
         display: flex;
         align-items: center;
        }
+       .sort {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-top: 1rem;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+.sort option {
+  padding: 5px;
+}
+       
     </style>
     <div id="filters">
-        <div class="filter">
-            <div><i class="fa-solid fa-fire"></i></div>
-            <p>Trending</p>
-        </div>
-        <div class="filter">
-            <div><i class="fa-solid fa-bed"></i></div>
-            <p>Rooms</p>
-        </div>
-            <div class="filter">
-            <div><i class="fa-solid fa-mountain-city"></i></div>
-            <p>Cities</p>
-        </div><div class="filter">
-            <div><i class="fa-solid fa-mountain"></i></div>
-            <p>Mountains</p>
-        </div>
 
-            <div class="filter">
-            <div><i class="fa-solid fa-landmark-dome"></i></div>
-            <p>Castle</p>
-        </div><div class="filter">
-            <div><i class="fa-solid fa-person-swimming"></i></div>
-            <p>Pools</p>
-        </div>
-            <div class="filter">
-            <div><i class="fa-solid fa-tents"></i></div>
-            <p>Camping</p>
-        </div>
-        <div class="filter">
-            <div><i class="fa-solid fa-cow"></i></div>
-            <p>Farms</p>
-        </div>
-        <div class="filter">
-            <div><i class="fa-solid fa-snowflake"></i></div>
-            <p>Arctic</p>
-        </div>
-        <div class="filter">
-            <div><i class="fa-solid fa-ship"></i></div>
-            <p>Boats</p>
-        </div>
+   <form class="d-flex mt-2" method="GET" action="/listings">
+  <select name="sort" class="form-select">
+    <option value="">Sort by price</option>
+    <option value="low">Low to High</option>
+    <option value="high">High to Low</option>
+  </select>
+
+  <button class="btn btn-search ms-2 mt-1" type="submit">
+    Apply
+  </button>
+</form>
+
+ 
       
         <div class="tax-toggle">
             <div class="form-check-reverse form-switch">
                 <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
+                <label class="form-check-label " for="flexSwitchCheckDefault">Display total after taxes</label>
             </div>
         </div>
     </div>
